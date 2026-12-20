@@ -19,10 +19,10 @@ moves the tailgate.
 
 | Line | Default |
 | --- | --- |
-| Parking lots open | Mon–Fri: 4:00 PM · Sat–Sun: kickoff − 4 hours |
+| Parking lots open | Mon–Fri: 3:00 PM · Sat–Sun: kickoff − 4 hours |
 | Tailgate starts | parking lots + 30 minutes |
-| Team store opens | kickoff − 2.5 hours |
-| Cove set up | gates open − 1 hour |
+| Team store opens | kickoff − 3 hours |
+| Cove set up | kickoff − 3 hours |
 | Gates open | kickoff − 90 minutes |
 | Fan fest starts | **no default** — only shown when `Fan fest start` is set in Coda |
 | Kickoff | the `Full date` column |

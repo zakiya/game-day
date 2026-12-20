@@ -33,13 +33,13 @@ TIMEZONE = ZoneInfo("America/Los_Angeles")
 PARKING_URL = "https://am.ticketmaster.com/sdwave/stmparkingdiscount"
 
 # Schedule rules. Any of these can be overridden per game by the matching
-# "Actual ..." column in Coda.
-WEEKDAY_LOTS_OPEN = time(16, 0)  # Mon-Fri: parking lots open at a fixed time
+# "Actual ..." column in Coda. Tuned to the 2026 season's actual times.
+WEEKDAY_LOTS_OPEN = time(15, 0)  # Mon-Fri: parking lots open at a fixed time
 WEEKEND_LOTS_BEFORE_KICKOFF = timedelta(hours=4)
 TAILGATE_AFTER_LOTS = timedelta(minutes=30)
-TEAM_STORE_BEFORE_KICKOFF = timedelta(hours=2, minutes=30)
+TEAM_STORE_BEFORE_KICKOFF = timedelta(hours=3)
 GATES_BEFORE_KICKOFF = timedelta(minutes=90)
-COVE_SETUP_BEFORE_GATES = timedelta(hours=1)
+COVE_SETUP_BEFORE_KICKOFF = timedelta(hours=3)
 
 # How long a game stays on the page after kickoff.
 GAME_VISIBLE_AFTER_KICKOFF = timedelta(hours=3)
@@ -166,7 +166,7 @@ def build_schedule(values, kickoff):
     tailgate = override("Actual tailgate start") or lots + TAILGATE_AFTER_LOTS
     team_store = override("Actual team store start") or kickoff - TEAM_STORE_BEFORE_KICKOFF
     gates = override("Actual gates open") or kickoff - GATES_BEFORE_KICKOFF
-    cove = override("Actual cove set up") or gates - COVE_SETUP_BEFORE_GATES
+    cove = override("Actual cove set up") or kickoff - COVE_SETUP_BEFORE_KICKOFF
     fan_fest = override("Fan fest start")  # no default - only shown when set in Coda
 
     schedule = [
